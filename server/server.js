@@ -56,6 +56,20 @@ app.post('/api/login', (req,res) => {
  res.json({ token, user:{ id:user.id, username:user.username, role:user.role } });
 });
 app.get('/api/me', auth, (req,res)=>res.json({user:req.user}));
+app.get('/api/users', auth, admin, (req,res)=>res.json(db.prepare('SELECT id,username,role,active FROM users ORDER BY username').all()));
+app.post('/api/users', auth, admin, (req,res)=>{
+ const username=String(req.body.username||'').trim();
+ const password=String(req.body.password||'');
+ const role=req.body.role==='admin'?'admin':'staff';
+ if(!/^[a-zA-Z0-9._-]{3,32}$/.test(username)) return res.status(400).json({error:'Tên đăng nhập cần 3-32 ký tự, chỉ gồm chữ, số, dấu chấm, gạch ngang hoặc gạch dưới.'});
+ if(password.length<8) return res.status(400).json({error:'Mật khẩu phải có ít nhất 8 ký tự.'});
+ try { const info=db.prepare('INSERT INTO users(username,password_hash,role) VALUES(?,?,?)').run(username,bcrypt.hashSync(password,12),role); res.json({id:info.lastInsertRowid,username,role}); }
+ catch { res.status(409).json({error:'Tên đăng nhập đã tồn tại.'}); }
+});
+app.patch('/api/users/:id/active', auth, admin, (req,res)=>{
+ if(Number(req.params.id)===req.user.id && req.body.active===false) return res.status(400).json({error:'Không thể tự khóa tài khoản đang đăng nhập.'});
+ db.prepare('UPDATE users SET active=? WHERE id=?').run(req.body.active?1:0,req.params.id); res.json({ok:true});
+});
 app.get('/api/products', auth, (req,res)=>res.json(db.prepare('SELECT id,name FROM products WHERE active=1 ORDER BY name').all()));
 app.post('/api/products', auth, admin, (req,res)=>{
  const name=String(req.body.name||'').trim();
@@ -87,8 +101,8 @@ app.get('/api/checks', auth, (req,res)=>{
  }
  const daily = Array.from(lastByDayProduct.values());
  const result = daily.map(r=>{
-   const prev=db.prepare(`SELECT c.stock_count FROM checks c WHERE c.product_id=? AND c.check_date < ?
-     ORDER BY c.check_date DESC, CASE c.shift WHEN 'Ca 3' THEN 3 WHEN 'Ca 2' THEN 2 ELSE 1 END DESC LIMIT 1`).get(r.product_id,r.check_date);
+   const prev=db.prepare(`SELECT c.stock_count FROM checks c WHERE c.product_id=? AND c.check_date=date(?,'-1 day')
+     ORDER BY CASE c.shift WHEN 'Ca 3' THEN 3 WHEN 'Ca 2' THEN 2 ELSE 1 END DESC LIMIT 1`).get(r.product_id,r.check_date);
    const sold=prev ? Math.max(0, Number(prev.stock_count)-Number(r.stock_count)) : 0;
    const received=db.prepare('SELECT COALESCE(SUM(received),0) n FROM checks WHERE product_id=? AND check_date=?').get(r.product_id,r.check_date).n;
    return { ...r, received:Number(received), sold };
