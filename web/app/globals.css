@@ -6,3 +6,35 @@
 .notice{margin:15px 42px 0;padding:11px 13px;border:1px solid #e4eade;background:#f3f7f0;border-radius:8px;color:#55735d;font-size:10px;display:flex;align-items:center;gap:9px}.notice>span{width:17px;height:17px;display:grid;place-items:center;border-radius:50%;background:#e1ebdf;font-weight:700}.notice button{margin-left:auto;border:0;background:transparent;color:#849187;font-size:17px}
 @media(max-width:1100px){.sidebar{width:220px;flex-basis:220px}.page-content{padding:24px}.topbar{padding:25px 24px}.stat-grid{grid-template-columns:repeat(2,1fr)}.check-form{grid-template-columns:repeat(2,1fr)}.footer{padding-left:24px;padding-right:24px}}
 @media(max-width:760px){.login-shell{grid-template-columns:1fr}.login-art{min-height:320px;padding:28px 25px}.art-copy{margin:55px 0 35px}.art-copy h1{font-size:36px}.art-copy p{font-size:11px}.art-bottom{font-size:7px}.login-side{min-height:560px;padding:25px}.login-card{margin:55px auto}.app-shell{display:block}.sidebar{width:100%;min-height:0;padding:13px 15px}.sidebar .brand{padding:0 4px 12px}.sidebar .brand-symbol{width:32px;height:32px}.sidebar .brand{font-size:16px}.side-caption,.sidebar-bottom{display:none}.nav-list{display:flex;overflow:auto;gap:5px;padding-bottom:3px}.nav-item{white-space:nowrap;height:39px;padding:0 10px;font-size:9px;gap:7px}.nav-item svg{width:14px}.nav-item.selected:before{display:none}.topbar{min-height:0;padding:20px 17px;align-items:flex-start}.topbar h1{font-size:20px}.topbar p{max-width:250px;line-height:1.6}.top-meta{display:none}.page-content{padding:16px 12px}.stat-grid{gap:8px}.stat-card{padding:12px;min-height:105px}.stat-head{font-size:8px}.stat-card strong{font-size:22px}.stat-card small{font-size:8px}.panel{padding:17px 14px}.panel-head{display:block}.required{display:block;margin-top:10px}.check-form{grid-template-columns:1fr;gap:0}.form-bottom{align-items:flex-start;flex-direction:column}.form-bottom .btn-primary{width:100%}.table-head{display:block}.search-box{margin-top:14px;width:100%}.table-foot{gap:10px;line-height:1.6}.footer{padding:5px 14px 20px;font-size:7px}.product-grid{grid-template-columns:1fr}.add-row{flex-direction:column}.add-row input{width:100%}.report-grid{grid-template-columns:1fr}.notice{margin:12px}.user-row{gap:8px}.status{font-size:8px}.text-action{font-size:9px}}
+
+
+/* EFFOC interface refinement */
+html{scroll-behavior:smooth}
+body{letter-spacing:-.08px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #c9dbc9;outline-offset:2px}
+.sidebar{background:linear-gradient(165deg,#102b23 0%,#173d30 58%,#102b23 100%)}
+.sidebar .brand-symbol{box-shadow:0 0 0 5px #ffffff08}
+.nav-item{transition:background .2s ease,color .2s ease,transform .2s ease}
+.nav-item:hover{transform:translateX(2px)}
+.topbar{position:relative}
+.topbar:after{content:"";position:absolute;left:0;bottom:-1px;width:110px;height:2px;background:linear-gradient(90deg,#c7a66b,transparent)}
+.stat-card,.panel{box-shadow:0 7px 24px #183a2810;transition:transform .2s ease,box-shadow .2s ease}
+.stat-card:hover{transform:translateY(-2px);box-shadow:0 12px 28px #183a2818}
+.stat-card strong{font-variant-numeric:tabular-nums}
+.panel{border-radius:13px}
+.panel-head h2{font-weight:700}
+.check-form input,.check-form select,.add-row input,.login-card input{background:#fbfcfa}
+.check-form input:hover,.check-form select:hover,.login-card input:hover{border-color:#c8d7cb}
+.btn-primary{box-shadow:0 4px 10px #1d59481a}
+.btn-primary:active{transform:translateY(0)}
+table tbody tr{transition:background .16s ease}
+table tbody tr:hover{background:#f8faf7}
+th{position:sticky;top:0;z-index:1}
+.shift-tag{font-weight:700}
+.sold-cell{font-variant-numeric:tabular-nums}
+.product-tile{transition:border-color .2s ease,background .2s ease,transform .2s ease}
+.product-tile:hover{border-color:#bfd1c3;background:#fbfdfb;transform:translateY(-1px)}
+.user-row:last-child{border-bottom:0}
+.notice{box-shadow:0 4px 16px #1d59480a}
+@media(min-width:1500px){.page-content{padding-top:34px}.stat-card{min-height:140px;padding:20px 22px}.panel{padding:28px 30px}.topbar{padding-left:50px;padding-right:50px}}
+@media(max-width:760px){.stat-card:hover,.product-tile:hover,.nav-item:hover{transform:none}.topbar:after{width:70px}.panel{box-shadow:0 4px 16px #183a280b}.table-scroll{border-radius:8px}}
