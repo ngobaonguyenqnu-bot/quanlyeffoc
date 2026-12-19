@@ -1,0 +1,31 @@
+{
+  "name": "effoc-quy-nhon",
+  "version": "1.0.0",
+  "description": "Phan mem kiem hang EFFOC Quy Nhon - Windows LAN",
+  "main": "desktop/main.js",
+  "scripts": {
+    "start": "electron .",
+    "server": "node server/server.js",
+    "dist": "electron-builder --win nsis"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^11.8.1",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "electron": "^34.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "vn.effoc.quynhon.inventory",
+    "productName": "EFFOC QUY NHON - Kiem hang",
+    "directories": { "output": "dist" },
+    "files": ["desktop/**/*", "server/**/*", "package.json"],
+    "win": { "target": ["nsis"], "artifactName": "EFFOC-QUY-NHON-Setup-${version}.${ext}" },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true }
+  }
+}
