@@ -33,6 +33,9 @@ function Icon({ name }) {
 
 export default function Home() {
   const [entered, setEntered] = useState(false);
+  const [loginName, setLoginName] = useState("");
+  const [loginPassword, setLoginPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [active, setActive] = useState("checks");
   const [rows, setRows] = useState(initialRows);
   const [products, setProducts] = useState(initialProducts);
@@ -71,7 +74,7 @@ export default function Home() {
   }
   if (!entered) return <main className="login-shell">
     <section className="login-art"><div className="brand"><span className="brand-symbol">E</span><span>EFFOC<small>QUY NHƠN</small></span></div><div className="art-copy"><span className="eyebrow">STORE OPERATIONS PLATFORM</span><h1>Kiểm soát vận hành.<br/><em>Chính xác mỗi ngày.</em></h1><p>Một không gian thống nhất để theo dõi kiểm hàng, tồn kho và hiệu quả vận hành theo từng ca.</p><div className="art-line"><span/><span/><span/></div></div><div className="art-bottom"><span>EFFOC QUY NHƠN</span><span>INVENTORY MANAGEMENT · 2026</span></div><div className="art-orb orb-one"/><div className="art-orb orb-two"/></section>
-    <section className="login-side"><div className="login-top"><span className="mini-brand">E</span><span>HỆ THỐNG QUẢN LÝ CỬA HÀNG</span></div><div className="login-card"><span className="eyebrow green">WELCOME BACK</span><h2>Đăng nhập</h2><p className="muted">Đăng nhập để truy cập không gian quản lý EFFOC.</p><label>Tên đăng nhập<input placeholder="Nhập tên đăng nhập" autoComplete="username"/></label><label>Mật khẩu<input type="password" placeholder="Nhập mật khẩu" autoComplete="current-password"/></label><button className="btn-primary full" onClick={()=>{setEntered(true);setNotice("Đang ở chế độ xem trước giao diện — dữ liệu mẫu, chưa kết nối máy chủ.");}}>Xem giao diện hệ thống <Icon name="arrow"/></button><p className="login-help">Bản xem trước giao diện. Chức năng xác thực và dữ liệu trực tuyến sẽ được tích hợp ở bước tiếp theo.</p></div><div className="login-foot"><span>© 2026 EFFOC QUY NHƠN</span><span>SECURE WORKSPACE</span></div></section>
+    <section className="login-side"><div className="login-top"><span className="mini-brand">E</span><span>HỆ THỐNG QUẢN LÝ CỬA HÀNG</span></div><div className="login-card"><span className="eyebrow green">WELCOME BACK</span><h2>Đăng nhập</h2><p className="muted">Đăng nhập để truy cập không gian quản lý EFFOC.</p><form onSubmit={e=>{e.preventDefault();if(!loginName.trim()||!loginPassword){return;}setEntered(true);setNotice("Đăng nhập xem trước thành công. Đây chưa phải xác thực tài khoản thật; dữ liệu đang là dữ liệu mẫu.");}}><label>Tên đăng nhập<input value={loginName} onChange={e=>setLoginName(e.target.value)} placeholder="Nhập tên đăng nhập" autoComplete="username" required/></label><label>Mật khẩu<div className="password-wrap"><input type={showPassword?"text":"password"} value={loginPassword} onChange={e=>setLoginPassword(e.target.value)} placeholder="Nhập mật khẩu" autoComplete="current-password" required/><button type="button" className="password-toggle" onClick={()=>setShowPassword(v=>!v)}>{showPassword?"Ẩn":"Hiện"}</button></div></label><button className="btn-primary full" type="submit">Đăng nhập <Icon name="arrow"/></button></form><p className="login-help">Cổng đăng nhập web EFFOC QUY NHƠN. Chức năng xác thực tài khoản và đồng bộ dữ liệu sẽ được kết nối với máy chủ ở bước triển khai backend.</p></div><div className="login-foot"><span>© 2026 EFFOC QUY NHƠN</span><span>SECURE WORKSPACE</span></div></section>
   </main>;
 
   return <main className="app-shell">
