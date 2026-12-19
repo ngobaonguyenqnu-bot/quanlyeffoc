@@ -38,3 +38,11 @@ th{position:sticky;top:0;z-index:1}
 .notice{box-shadow:0 4px 16px #1d59480a}
 @media(min-width:1500px){.page-content{padding-top:34px}.stat-card{min-height:140px;padding:20px 22px}.panel{padding:28px 30px}.topbar{padding-left:50px;padding-right:50px}}
 @media(max-width:760px){.stat-card:hover,.product-tile:hover,.nav-item:hover{transform:none}.topbar:after{width:70px}.panel{box-shadow:0 4px 16px #183a280b}.table-scroll{border-radius:8px}}
+
+
+.password-wrap{position:relative;display:flex;align-items:center}
+.password-wrap input{width:100%;padding-right:62px}
+.password-toggle{position:absolute;right:10px;border:0;background:transparent;color:#668777;font-size:10px;font-weight:700;padding:8px}
+.login-card form{margin:0}
+.login-card form .btn-primary{margin-top:13px}
+.login-card label{margin:18px 0}
