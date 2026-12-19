@@ -1,11 +1,52 @@
 <!doctype html>
-<html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EFFOC QUY NHƠN - Kiểm hàng</title><link rel="stylesheet" href="styles.css"></head>
-<body><div id="login" class="login-wrap"><form id="loginForm" class="login-card"><div class="brand">EFFOC <span>QUY NHƠN</span></div><h1>Đăng nhập hệ thống</h1><p>Phần mềm kiểm hàng nội bộ</p><label>Địa chỉ máy chủ LAN<input id="serverUrl" value="http://127.0.0.1:3210" required></label><label>Tài khoản<input id="username" value="admin" required></label><label>Mật khẩu<input id="password" type="password" required></label><button class="primary">Đăng nhập</button><div id="loginError" class="error"></div></form></div>
-<div id="app" class="app hidden"><aside><div class="brand">EFFOC <span>QUY NHƠN</span></div><div class="side-label">QUẢN LÝ CỬA HÀNG</div><button class="nav active" data-page="checks">▦　Kiểm hàng</button><button class="nav" data-page="products">□　Sản phẩm</button><button class="nav" data-page="stats">▤　Thống kê & Excel</button><button class="nav" data-page="users">♙　Tài khoản</button><div class="side-bottom"><div id="who"></div><button id="logout" class="ghost">Đăng xuất</button></div></aside>
-<main><header><div><div class="eyebrow">EFFOC INVENTORY SYSTEM</div><h1 id="pageTitle">Kiểm hàng</h1></div><div class="status"><i></i> Kết nối LAN</div></header>
-<section id="checksPage" class="page"><div class="panel"><div class="panel-head"><div><h2>Ghi nhận kiểm hàng</h2><p>Nhập số lượng tồn thực tế theo từng ca.</p></div></div><form id="checkForm" class="form-grid"><label>Ngày kiểm<input id="checkDate" type="date" required></label><label>Tên sản phẩm<select id="productSelect" required></select></label><label>Ca kiểm<select id="shift"><option>Ca 1</option><option>Ca 2</option><option>Ca 3</option></select></label><label>Nhập thêm<input id="received" type="number" min="0" step="1" value="0"></label><label>Tồn cuối ca<input id="stockCount" type="number" min="0" step="1" required></label><label class="wide">Chú thích<input id="notes" placeholder="Ghi chú nếu có"></label><div class="wide actions"><button class="primary">Lưu kiểm hàng</button><span id="checkMessage" class="muted"></span></div></form></div>
-<div class="panel"><div class="panel-head"><div><h2>Lịch sử kiểm hàng</h2><p>Bán được tính từ ca cuối ngày trước trừ ca cuối ngày hiện tại, không cho kết quả âm.</p></div><div class="filters"><input id="fromDate" type="date"><input id="toDate" type="date"><button id="refresh" class="secondary">Lọc dữ liệu</button></div></div><div class="table-wrap"><table><thead><tr><th>Ngày</th><th>Tên sản phẩm</th><th>Nhập</th><th>Ca cuối</th><th>Tồn cuối ca</th><th>Bán</th><th>Chú thích</th></tr></thead><tbody id="checkRows"></tbody></table></div></div></section>
-<section id="productsPage" class="page hidden"><div class="panel"><h2>Danh mục sản phẩm</h2><form id="productForm" class="inline-form"><input id="productName" placeholder="Nhập tên sản phẩm" required><button class="primary">Thêm sản phẩm</button></form><div id="productRows" class="product-list"></div></div></section>
-<section id="statsPage" class="page hidden"><div class="stats-grid"><div class="stat"><span>Lượt kiểm</span><strong id="statEntries">0</strong></div><div class="stat"><span>Tổng số nhập</span><strong id="statReceived">0</strong></div><div class="stat"><span>Sản phẩm đã kiểm</span><strong id="statProducts">0</strong></div></div><div class="panel"><h2>Xuất báo cáo Excel</h2><p>Chọn khoảng thời gian cần tổng hợp.</p><div class="filters"><input id="exportFrom" type="date"><input id="exportTo" type="date"><button id="exportBtn" class="primary">Tải file Excel</button></div><p class="muted">File Excel gồm ngày, tên sản phẩm, ca, nhập, tồn cuối ca và chú thích.</p></div></section>
-<section id="usersPage" class="page hidden"><div class="panel"><h2>Tạo tài khoản nhân viên</h2><form id="userForm" class="inline-form"><input id="newUsername" placeholder="Tên đăng nhập" required><input id="newPassword" type="password" placeholder="Mật khẩu (ít nhất 8 ký tự)" required><select id="newRole"><option value="staff">Nhân viên</option><option value="admin">Quản trị viên</option></select><button class="primary">Tạo tài khoản</button></form><div id="userRows" class="product-list"></div></div></section>
-</main></div><script src="app.js"></script></body></html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102b25">
+  <title>EFFOC QUY NHƠN · Quản lý kiểm hàng</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="login" class="login-wrap">
+  <div class="login-visual"><div class="login-brand"><span class="brand-mark">E</span><span>EFFOC<small>QUY NHƠN</small></span></div><div class="login-message"><span class="kicker">STORE MANAGEMENT</span><h1>Kiểm soát vận hành.<br><em>Chính xác mỗi ngày.</em></h1><p>Hệ thống quản lý kiểm hàng và theo dõi số lượng bán theo từng ca làm việc.</p></div><div class="login-foot">EFFOC QUY NHƠN <span>·</span> INVENTORY SYSTEM</div></div>
+  <form id="loginForm" class="login-card"><div class="mobile-brand">EFFOC <span>QUY NHƠN</span></div><span class="kicker">WELCOME BACK</span><h2>Đăng nhập</h2><p class="login-sub">Vui lòng đăng nhập để tiếp tục quản lý cửa hàng.</p>
+    <label>Địa chỉ máy chủ dữ liệu<input id="serverUrl" value="http://127.0.0.1:3210" required></label>
+    <label>Tài khoản<input id="username" value="admin" autocomplete="username" required></label>
+    <label>Mật khẩu<input id="password" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu" required></label>
+    <button class="primary login-submit">Đăng nhập hệ thống <span>→</span></button><div id="loginError" class="error"></div><div class="login-security">Dữ liệu cửa hàng được quản lý theo tài khoản và phân quyền.</div>
+  </form>
+</div>
+<div id="app" class="app hidden">
+  <aside class="sidebar"><div class="brand-lockup"><span class="brand-mark">E</span><span>EFFOC<small>QUY NHƠN</small></span></div><div class="side-label">KHÔNG GIAN LÀM VIỆC</div>
+    <button class="nav active" data-page="checks"><span class="nav-icon">▦</span> Tổng quan kiểm hàng</button>
+    <button class="nav" data-page="products"><span class="nav-icon">◫</span> Danh mục sản phẩm</button>
+    <button class="nav" data-page="stats"><span class="nav-icon">▥</span> Báo cáo & thống kê</button>
+    <button class="nav" data-page="users"><span class="nav-icon">♙</span> Quản lý tài khoản</button>
+    <div class="sidebar-bottom"><div class="store-chip"><span class="store-avatar">E</span><span><b>EFFOC QUY NHƠN</b><small>Cửa hàng · Hệ thống kiểm hàng</small></span></div><div id="who" class="user-line"></div><button id="logout" class="logout">↪　Đăng xuất</button></div>
+  </aside>
+  <main class="workspace"><header class="topbar"><div><div class="breadcrumb">EFFOC QUY NHƠN <span>/</span> <b id="pageTitle">Tổng quan kiểm hàng</b></div><h1 id="welcomeTitle">Tổng quan kiểm hàng</h1><p class="page-subtitle">Theo dõi tồn kho và hoạt động kiểm hàng theo từng ca.</p></div><div class="top-actions"><div class="connection"><i></i><span>Hệ thống sẵn sàng</span></div><div class="date-chip" id="todayLabel">HÔM NAY</div></div></header>
+    <section id="checksPage" class="page">
+      <div class="quick-stats"><div class="quick-stat"><div class="stat-top"><span>Lượt kiểm trong kỳ</span><span class="stat-icon">▦</span></div><strong id="statEntries">0</strong><small>Tổng lượt ghi nhận</small></div><div class="quick-stat"><div class="stat-top"><span>Tổng số lượng nhập</span><span class="stat-icon">↙</span></div><strong id="statReceived">0</strong><small>Số lượng nhập thêm</small></div><div class="quick-stat"><div class="stat-top"><span>Sản phẩm đã kiểm</span><span class="stat-icon">◫</span></div><strong id="statProducts">0</strong><small>Trong danh mục cửa hàng</small></div></div>
+      <div class="panel entry-panel"><div class="panel-heading"><div><span class="section-kicker">DAILY OPERATIONS</span><h2>Ghi nhận kiểm hàng</h2><p>Cập nhật số lượng thực tế sau khi kết thúc mỗi ca.</p></div><span class="required-note"><i></i> Các trường có dấu * là bắt buộc</span></div>
+        <form id="checkForm" class="form-grid">
+          <label>Ngày kiểm <b>*</b><input id="checkDate" type="date" required></label>
+          <label>Tên sản phẩm <b>*</b><select id="productSelect" required></select></label>
+          <label>Ca kiểm <b>*</b><select id="shift"><option>Ca 1</option><option>Ca 2</option><option>Ca 3</option></select></label>
+          <label>Số lượng nhập thêm<input id="received" type="number" min="0" step="1" value="0"></label>
+          <label>Tồn cuối ca <b>*</b><input id="stockCount" type="number" min="0" step="1" placeholder="Nhập số lượng thực tế" required></label>
+          <label>Chú thích<input id="notes" placeholder="Thông tin bổ sung (nếu có)"></label>
+          <div class="form-footer"><span class="formula-hint">Bán = Tồn cuối ngày trước − Tồn cuối ngày hiện tại (tối thiểu 0).</span><div class="save-area"><span id="checkMessage" class="muted"></span><button class="primary">Lưu kết quả kiểm <span>→</span></button></div></div>
+        </form>
+      </div>
+      <div class="panel history-panel"><div class="panel-heading history-heading"><div><span class="section-kicker">INVENTORY RECORDS</span><h2>Lịch sử kiểm hàng</h2><p>Tra cứu dữ liệu kiểm kê và số lượng bán được hệ thống tính tự động.</p></div><div class="filters"><label>Từ ngày<input id="fromDate" type="date"></label><label>Đến ngày<input id="toDate" type="date"></label><button id="refresh" class="secondary">⌕　Lọc dữ liệu</button></div></div>
+        <div class="table-wrap"><table><thead><tr><th>Ngày kiểm</th><th>Tên sản phẩm</th><th>Nhập thêm</th><th>Ca cuối</th><th>Tồn cuối ca</th><th>Bán</th><th>Chú thích</th></tr></thead><tbody id="checkRows"></tbody></table></div><div class="table-caption">Dữ liệu được sắp xếp theo ngày kiểm hàng.</div>
+      </div>
+    </section>
+    <section id="productsPage" class="page hidden"><div class="panel"><div class="panel-heading"><div><span class="section-kicker">PRODUCT CATALOG</span><h2>Danh mục sản phẩm</h2><p>Quản lý các mặt hàng được sử dụng trong quá trình kiểm hàng.</p></div></div><form id="productForm" class="inline-form"><input id="productName" placeholder="Nhập tên sản phẩm mới" required><button class="primary">＋ Thêm sản phẩm</button></form><div id="productRows" class="product-list"></div></div></section>
+    <section id="statsPage" class="page hidden"><div class="panel"><div class="panel-heading"><div><span class="section-kicker">REPORT CENTER</span><h2>Báo cáo & thống kê</h2><p>Tổng hợp dữ liệu kiểm hàng và xuất báo cáo phục vụ đối soát.</p></div></div><div class="export-card"><div class="export-symbol">↧</div><div class="export-content"><h3>Xuất báo cáo Excel</h3><p>Chọn khoảng thời gian để tải xuống bảng tổng hợp kiểm hàng.</p><div class="filters"><label>Từ ngày<input id="exportFrom" type="date"></label><label>Đến ngày<input id="exportTo" type="date"></label><button id="exportBtn" class="primary">Tải file Excel　↓</button></div><small>File bao gồm ngày, sản phẩm, ca, số lượng nhập, tồn cuối ca và chú thích.</small></div></div></div></section>
+    <section id="usersPage" class="page hidden"><div class="panel"><div class="panel-heading"><div><span class="section-kicker">TEAM ACCESS</span><h2>Quản lý tài khoản</h2><p>Tạo và quản lý quyền truy cập hệ thống cho nhân viên.</p></div></div><form id="userForm" class="inline-form"><input id="newUsername" placeholder="Tên đăng nhập" required><input id="newPassword" type="password" placeholder="Mật khẩu (ít nhất 8 ký tự)" required><select id="newRole"><option value="staff">Nhân viên</option><option value="admin">Quản trị viên</option></select><button class="primary">＋ Tạo tài khoản</button></form><div id="userRows" class="product-list"></div></div></section>
+    <footer class="app-footer"><span>EFFOC QUY NHƠN · INVENTORY MANAGEMENT</span><span>Hệ thống quản lý kiểm hàng</span></footer>
+  </main>
+</div>
+<script src="app.js"></script>
+</body></html>
